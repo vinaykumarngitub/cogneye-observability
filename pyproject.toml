@@ -1,0 +1,31 @@
+[project]
+name = "cogneye-observability"
+version = "0.1.0"
+description = "Open, secure agent observability starter platform built around traces, evaluations, risk signals, and OpenTelemetry-compatible data."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "CognEye" }]
+keywords = ["observability", "agents", "llm", "opentelemetry", "tracing", "evals"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.scripts]
+cogneye = "cogneye.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+

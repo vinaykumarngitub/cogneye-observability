@@ -1,0 +1,55 @@
+# OpenTelemetry Collector gateway sketch for production deployments.
+# The current CognEye server accepts native JSON batches and OTLP/HTTP JSON traces.
+# For high-volume OTLP/protobuf, put a Collector in front and add a custom exporter
+# or translate OTLP JSON through an edge adapter.
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 512
+    spike_limit_mib: 128
+  batch:
+    send_batch_size: 1024
+    timeout: 2s
+  resource:
+    attributes:
+      - key: deployment.environment
+        value: production
+        action: upsert
+
+exporters:
+  debug:
+    verbosity: basic
+  otlphttp/cogneye_json_gateway:
+    endpoint: http://cogneye:8080
+    headers:
+      Authorization: "Bearer ${env:COGNEYE_API_KEY}"
+    sending_queue:
+      enabled: true
+      queue_size: 5000
+    retry_on_failure:
+      enabled: true
+      initial_interval: 5s
+      max_interval: 30s
+      max_elapsed_time: 10m
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [debug]
+

@@ -1,0 +1,20 @@
+services:
+  cogneye:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      COGNEYE_API_KEYS: "${COGNEYE_API_KEYS:-dev-key}"
+      COGNEYE_REQUIRE_AUTH: "true"
+      COGNEYE_REDACTION_MODE: "strict"
+    volumes:
+      - cogneye_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-m", "cogneye.cli", "healthcheck", "--url", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  cogneye_data:
+

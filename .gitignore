@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+.cogneye/
+.cogneye_test/
+.cogneye_spool/
+.cogneye_server.*.log
+
+/tmp*/
+/tmp4owz6a_s/
+/tmp7wajg91m/
